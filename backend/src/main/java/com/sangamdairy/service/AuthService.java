@@ -59,6 +59,13 @@ public class AuthService {
         return toAuthResponse(user, "Login successful");
     }
 
+    @Transactional(readOnly = true)
+    public AuthResponse currentCustomer(String email) {
+        User user = userRepository.findByEmailIgnoreCase(email)
+                .orElseThrow(() -> new BadCredentialsException("Customer account not found"));
+        return toAuthResponse(user, "Authenticated");
+    }
+
     private AuthResponse toAuthResponse(User user, String message) {
         return new AuthResponse(
                 user.getId(),
