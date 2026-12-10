@@ -1,0 +1,26 @@
+:root{--dairy-green:#218653;--dairy-green-dark:#176b41;--dairy-ink:#20312a;--dairy-mint:#eef8f1}
+body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--dairy-ink)}
+.auth-page{min-height:100vh;background:linear-gradient(135deg,#f0faf4 0%,#edf6f8 100%)}
+.navbar-brand{letter-spacing:-.03em;font-size:1.35rem}
+.auth-wrap{display:flex;justify-content:center;align-items:center;padding-top:2.5rem;padding-bottom:3rem}
+.auth-card{width:100%;max-width:490px;background:#fff;border:1px solid #e6eee8;border-radius:22px;padding:clamp(1.5rem,5vw,2.5rem);box-shadow:0 18px 55px rgba(29,75,49,.09)}
+.auth-icon{width:58px;height:58px;border-radius:17px;background:var(--dairy-mint);display:grid;place-items:center;font-size:1.8rem;margin-bottom:1.25rem}
+.eyebrow{font-size:.75rem;letter-spacing:.13em;font-weight:800;color:var(--dairy-green);margin-bottom:.45rem}
+.auth-card h1,.dashboard-welcome h1{font-weight:750;letter-spacing:-.04em;font-size:clamp(1.8rem,5vw,2.25rem)}
+.auth-card .form-label{font-weight:650}
+.auth-card .form-control{min-height:48px;border-color:#dce7df}
+.auth-card .form-control:focus{border-color:var(--dairy-green);box-shadow:0 0 0 .2rem rgba(33,134,83,.12)}
+.btn-success{background:var(--dairy-green);border-color:var(--dairy-green)}
+.btn-success:hover{background:var(--dairy-green-dark);border-color:var(--dairy-green-dark)}
+.auth-link{color:var(--dairy-green);font-weight:650;text-decoration:none}
+.auth-link:hover{text-decoration:underline}
+.back-link{display:block;text-align:center;margin-top:1.5rem;color:#6c757d;text-decoration:none;font-size:.9rem}
+.back-link:hover{color:var(--dairy-green)}
+.password-toggle{min-width:76px}
+.dashboard-page{min-height:100vh;background:#f5f9f6}
+.dashboard-welcome{padding:2rem;background:linear-gradient(120deg,#eff9f2,#edf6f8);border-radius:20px}
+.dashboard-card{background:#fff;border:1px solid #e5eee7;border-radius:18px;padding:1.5rem}
+.dashboard-card h2{font-size:1.2rem;font-weight:750;margin-bottom:1.25rem}
+.profile-list{display:grid;grid-template-columns:120px 1fr;gap:.8rem 1rem;margin:0}
+.profile-list dt{color:#718078;font-weight:600}.profile-list dd{margin:0;overflow-wrap:anywhere}
+@media(max-width:480px){.profile-list{grid-template-columns:1fr;gap:.2rem}.profile-list dd{margin-bottom:.7rem}}
