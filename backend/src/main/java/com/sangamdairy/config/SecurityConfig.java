@@ -2,6 +2,7 @@ package com.sangamdairy.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
@@ -25,7 +26,10 @@ public class SecurityConfig {
             .sessionManagement(session ->
                 session.sessionCreationPolicy(SessionCreationPolicy.IF_REQUIRED))
             .authorizeHttpRequests(auth -> auth
-                .requestMatchers("/", "/index.html", "/css/**", "/js/**", "/api/auth/**").permitAll()
+                .requestMatchers(HttpMethod.GET, "/api/auth/me").authenticated()
+                .requestMatchers("/", "/index.html", "/login.html", "/register.html",
+                        "/dashboard.html", "/css/**", "/js/**",
+                        "/api/auth/register", "/api/auth/login", "/api/auth/logout").permitAll()
                 .anyRequest().authenticated()
             )
             .formLogin(form -> form.disable())
