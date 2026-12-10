@@ -1,0 +1,27 @@
+# Maven / Java
+backend/target/
+*.class
+*.jar
+*.war
+
+# IDE
+.idea/
+.vscode/
+*.iml
+.settings/
+.project
+.classpath
+
+# Local environment and secrets
+.env
+.env.*
+!.env.example
+application-local.properties
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Uploaded files (keep directory placeholder if needed)
+uploads/*
+!uploads/.gitkeep
