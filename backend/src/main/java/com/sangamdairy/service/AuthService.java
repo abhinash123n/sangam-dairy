@@ -1,10 +1,12 @@
 package com.sangamdairy.service;
 
 import com.sangamdairy.dto.AuthResponse;
+import com.sangamdairy.dto.LoginRequest;
 import com.sangamdairy.dto.RegisterRequest;
 import com.sangamdairy.entity.Role;
 import com.sangamdairy.entity.User;
 import com.sangamdairy.repository.UserRepository;
+import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -41,13 +43,30 @@ public class AuthService {
         );
 
         User savedUser = userRepository.save(user);
+        return toAuthResponse(savedUser, "Customer registered successfully");
+    }
+
+    @Transactional(readOnly = true)
+    public AuthResponse login(LoginRequest request) {
+        String identifier = request.identifier().trim();
+        User user = userRepository.findFirstByEmailIgnoreCaseOrPhone(identifier, identifier)
+                .orElseThrow(() -> new BadCredentialsException("Invalid email/mobile number or password"));
+
+        if (!passwordEncoder.matches(request.password(), user.getPassword())) {
+            throw new BadCredentialsException("Invalid email/mobile number or password");
+        }
+
+        return toAuthResponse(user, "Login successful");
+    }
+
+    private AuthResponse toAuthResponse(User user, String message) {
         return new AuthResponse(
-                savedUser.getId(),
-                savedUser.getName(),
-                savedUser.getEmail(),
-                savedUser.getPhone(),
-                savedUser.getRole().name(),
-                "Customer registered successfully"
+                user.getId(),
+                user.getName(),
+                user.getEmail(),
+                user.getPhone(),
+                user.getRole().name(),
+                message
         );
     }
 }
