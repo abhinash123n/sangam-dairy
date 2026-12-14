@@ -13,7 +13,8 @@ public class ProductImageWebConfig implements WebMvcConfigurer {
     private final String uploadDirectory;
 
     public ProductImageWebConfig(@Value("${app.upload-dir:uploads/products}") String uploadDir) {
-        this.uploadDirectory = Paths.get(uploadDir).toAbsolutePath().normalize().toUri().toString();
+        String location = Paths.get(uploadDir).toAbsolutePath().normalize().toUri().toString();
+        this.uploadDirectory = location.endsWith("/") ? location : location + "/";
     }
 
     @Override
