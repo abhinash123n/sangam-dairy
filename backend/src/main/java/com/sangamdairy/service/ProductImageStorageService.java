@@ -3,7 +3,6 @@ package com.sangamdairy.service;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
-import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
 import org.springframework.web.server.ResponseStatusException;
 
@@ -35,7 +34,7 @@ public class ProductImageStorageService {
 
         String contentType = file.getContentType() == null ? "" : file.getContentType().toLowerCase(Locale.ROOT);
         if (!ALLOWED_TYPES.contains(contentType)) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Only JPG, PNG, and WEBP images are allowed");
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Only JPG and PNG images are allowed");
         }
 
         String extension = switch (contentType) {
@@ -46,7 +45,7 @@ public class ProductImageStorageService {
 
         try {
             BufferedImage image = ImageIO.read(file.getInputStream());
-            if (image == null || image.getWidth() > 8000 || image.getHeight() > 8000) {
+            if (image == null || image.getWidth() > 5000 || image.getHeight() > 5000 || (long) image.getWidth() * image.getHeight() > 20000000L) {
                 throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "The uploaded file is not a valid supported image");
             }
 
