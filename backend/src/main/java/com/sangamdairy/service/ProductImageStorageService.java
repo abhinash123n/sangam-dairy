@@ -18,7 +18,7 @@ import java.util.UUID;
 @Service
 public class ProductImageStorageService {
 
-    private static final Set<String> ALLOWED_TYPES = Set.of("image/jpeg", "image/png", "image/webp");
+    private static final Set<String> ALLOWED_TYPES = Set.of("image/jpeg", "image/png");
     private final Path uploadDirectory;
 
     public ProductImageStorageService(@Value("${app.upload-dir:uploads/products}") String uploadDir) {
@@ -41,7 +41,6 @@ public class ProductImageStorageService {
         String extension = switch (contentType) {
             case "image/jpeg" -> ".jpg";
             case "image/png" -> ".png";
-            case "image/webp" -> ".webp";
             default -> throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Unsupported image type");
         };
 
