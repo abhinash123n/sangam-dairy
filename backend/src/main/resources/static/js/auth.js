@@ -40,8 +40,8 @@
           identifier: document.getElementById("identifier").value.trim(),
           password: document.getElementById("password").value
         };
-        await api("/api/auth/login", { method: "POST", body: JSON.stringify(payload) });
-        window.location.assign("/dashboard.html");
+        const user = await api("/api/auth/login", { method: "POST", body: JSON.stringify(payload) });
+        window.location.assign(user.role === "ADMIN" ? "/admin.html" : "/dashboard.html");
       } catch (error) {
         showMessage(message, error.message);
       } finally {
