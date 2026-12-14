@@ -42,7 +42,7 @@ public class Product {
     @Column(nullable = false)
     private LocalDateTime updatedAt;
 
-    protected Product() {
+    public Product() {
     }
 
     @PrePersist
